@@ -125,17 +125,27 @@ function buildElectron() {
 }
 
 const args = process.argv.slice(2)
-const shouldBuildRegistry = args.includes("--registry") || args.length === 0
-const shouldBuildApp = args.includes("--build") || args.length === 0
+const skipRegistry = args.includes("-n")
+const autoConfirmRegistry = args.includes("-y")
+const shouldBuildRegistry =
+  !skipRegistry && (args.includes("--registry") || args.includes("-y") || args.length === 0)
+const modifierOnly = args.every((arg) => arg === "-n" || arg === "-y")
+const shouldBuildApp = args.includes("--build") || args.length === 0 || modifierOnly
 
 ;(async () => {
   if (shouldBuildRegistry) {
-    const answer = await askQuestion("Do you want to update the registry files? (y/N): ")
-    if (answer === "y" || answer === "yes") {
+    if (autoConfirmRegistry) {
       await buildRegistry()
     } else {
-      console.log("⏭️  Skipping registry update")
+      const answer = await askQuestion("Do you want to update the registry files? (y/N): ")
+      if (answer === "y" || answer === "yes") {
+        await buildRegistry()
+      } else {
+        console.log("⏭️  Skipping registry update")
+      }
     }
+  } else if (skipRegistry) {
+    console.log("⏭️  Skipping registry update")
   }
   if (shouldBuildApp) {
     buildElectron()
