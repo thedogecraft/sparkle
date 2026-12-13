@@ -112,6 +112,13 @@ function Settings() {
     }
   }
 
+  const isdev = () => {
+    if (import.meta.env.DEV) {
+      return true
+    }
+    return false
+  }
+
   return (
     <>
       <Modal open={deleteModalOpen} onClose={() => setDeleteModalOpen(false)}>
@@ -177,16 +184,18 @@ function Settings() {
                       </label>
                     ))}
                   </div>
-                  <p className="text-sm text-sparkle-text-secondary">
-                    <kbd className="rounded bg-sparkle-accent px-1.5 py-0.5 font-mono text-xs">
-                      Alt+D
-                    </kbd>{" "}
-                    toggles light/dark.{" "}
-                    <kbd className="rounded bg-sparkle-accent px-1.5 py-0.5 font-mono text-xs">
-                      Alt+S
-                    </kbd>{" "}
-                    saves screenshots of this page in both modes.
-                  </p>
+                  {isdev() && (
+                    <p className="text-sm text-sparkle-text-secondary">
+                      <kbd className="rounded bg-sparkle-accent px-1.5 py-0.5 font-mono text-xs">
+                        Alt+D
+                      </kbd>{" "}
+                      toggles light/dark.{" "}
+                      <kbd className="rounded bg-sparkle-accent px-1.5 py-0.5 font-mono text-xs">
+                        Alt+S
+                      </kbd>{" "}
+                      saves screenshots of this page in both modes.
+                    </p>
+                  )}
                 </div>
               </SettingCard>
               <SettingCard>
