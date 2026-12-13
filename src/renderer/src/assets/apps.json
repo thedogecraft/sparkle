@@ -861,6 +861,15 @@
       "icon": "https://assets.getsparkle.net/apps/FxSound.png"
     },
     {
+      "name": "Klakk",
+      "id": "Klakk.Klakk",
+      "chocolatey": "klakk",
+      "category": "multimedia",
+      "info": "Keyboard sounds as you type. Three-day trial, then US$6.99 once plus tax.",
+      "link": "https://tryklakk.com/en/download/?ref=sparkle#website-windows",
+      "icon": "https://tryklakk.com/assets/images/logo.png"
+    },
+    {
       "name": "Blender",
       "id": "BlenderFoundation.Blender",
       "chocolatey": "blender",
