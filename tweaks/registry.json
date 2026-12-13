@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-27T00:21:24.370Z",
+  "version": "2026-12-13T00:05:42.416Z",
   "tweaks": [
     {
       "id": "24-hour-clock",
@@ -261,6 +261,7 @@
       "recommended": false,
       "reversible": true,
       "addedversion": "2.22.0",
+      "updatedversion": "2.27.0",
       "docsurl": "https://docs.getsparkle.net/tweaks/disable-taskbar-seach",
       "source": "https://github.com/Parcoil/Sparkle/blob/v2/tweaks/disable-taskbar-seach/meta.json"
     },
@@ -303,6 +304,7 @@
       ],
       "recommended": false,
       "reversible": true,
+      "updatedversion": "2.27.0",
       "docsurl": "https://docs.getsparkle.net/tweaks/enable-dark-mode",
       "source": "https://github.com/Parcoil/Sparkle/blob/v2/tweaks/enable-dark-mode/meta.json"
     },
@@ -477,6 +479,7 @@
       ],
       "recommended": true,
       "reversible": true,
+      "updatedversion": "2.27.0",
       "docsurl": "https://docs.getsparkle.net/tweaks/revert-context-menu",
       "source": "https://github.com/Parcoil/Sparkle/blob/v2/tweaks/revert-context-menu/meta.json"
     },

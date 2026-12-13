@@ -131,6 +131,7 @@ function restartSystem(): { success: boolean } {
 
 function restartExplorer(): { success: boolean; error?: string } {
   try {
+    // i need to keep this since explorer does not come with taskkill sometimes
     exec("taskkill /f /im explorer.exe & start explorer.exe")
     return { success: true }
   } catch (error: any) {

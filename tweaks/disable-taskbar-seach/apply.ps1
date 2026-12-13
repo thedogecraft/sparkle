@@ -7,4 +7,4 @@ if (-not (Test-Path $path)) {
 New-ItemProperty -Path $path -Name "SearchboxTaskbarMode" -PropertyType DWord -Value 0 -Force | Out-Null
 
 Stop-Process -Name explorer -Force
-Start-Process explorer.exe
+# Start-Process explorer.exe
