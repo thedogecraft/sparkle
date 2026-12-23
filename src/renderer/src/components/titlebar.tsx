@@ -1,10 +1,11 @@
 import { useState } from "react"
-import { Loader2, Menu, Minus, Shield, Square, Terminal, X } from "lucide-react"
+import { Loader2, Menu, Minus, Shield, ShieldOff, Square, Terminal, X } from "lucide-react"
 import { close, minimize, toggleMaximize } from "../lib/electron"
 import sparkleLogo from "../../../../resources/sparklelogo.png"
 import Card from "./ui/Card"
 import useAppInstallStore from "@/store/appInstallStore"
 import InstallConsoleModal from "./installConsoleModal"
+import Tooltip from "./ui/tooltip"
 
 interface TitleBarProps {
   onToggleSidebar: () => void
@@ -65,16 +66,18 @@ function TitleBar({
         </div>
 
         <div className="flex" style={{ WebkitAppRegion: "no-drag" } as any}>
-          <div
-            className="h-12.5 w-12 inline-flex items-center justify-center text-sparkle-text-secondary hover:bg-sparkle-accent transition-colors"
-            title={adminStatus ? "Running as Administrator" : "Not running as Administrator"}
+          <Tooltip
+            side="left"
+            content={adminStatus ? "Running as Administrator" : "Not running as Administrator"}
           >
-            {adminStatus ? (
-              <Shield className="w-5 h-5 text-sparkle-primary" />
-            ) : (
-              <Shield className="w-5 h-5 text-red-600" />
-            )}
-          </div>
+            <div className="h-12.5 w-12 inline-flex items-center justify-center text-sparkle-text-secondary hover:bg-sparkle-accent transition-colors">
+              {adminStatus ? (
+                <Shield className="w-5 h-5 text-sparkle-primary fill-sparkle-primary" />
+              ) : (
+                <ShieldOff className="w-5 h-5 text-red-600" />
+              )}
+            </div>
+          </Tooltip>
           <button
             onClick={minimize}
             className="h-12.5 w-12 inline-flex items-center justify-center text-sparkle-text-secondary hover:bg-sparkle-accent transition-colors"
