@@ -33,9 +33,9 @@ const Button: React.FC<ButtonProps> = ({
 
   const variants: Record<ButtonVariant, string> = {
     primary:
-      "bg-sparkle-primary text-white hover:brightness-110 border-sparkle-secondary hover:bg-sparkle-secondary hover:border-sparkle-primary",
+      "bg-sparkle-primary text-sparkle-primary-foreground hover:brightness-110 border-sparkle-secondary hover:bg-sparkle-secondary hover:border-sparkle-primary",
     outline:
-      "border border-sparkle-primary text-sparkle-primary hover:bg-sparkle-primary hover:text-white",
+      "border border-sparkle-primary text-sparkle-primary hover:bg-sparkle-primary hover:text-sparkle-primary-foreground",
     secondary:
       "bg-sparkle-card border border-sparkle-secondary text-sparkle-text hover:bg-sparkle-secondary hover:border-sparkle-card",
     danger:

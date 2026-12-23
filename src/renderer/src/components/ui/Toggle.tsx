@@ -14,7 +14,7 @@ export default function Toggle({ checked, onChange, disabled }: ToggleProps): Re
         onChange={(e) => onChange(e.target.checked)}
         disabled={disabled}
       />
-      <div className="w-11 h-6 bg-sparkle-border-secondary peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white  after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sparkle-primary"></div>
+      <div className="peer relative w-11 h-6 rounded-full bg-sparkle-border-secondary transition-colors peer-checked:bg-sparkle-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sparkle-primary peer-disabled:opacity-50 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-5 after:h-5 after:rounded-full after:bg-sparkle-text after:transition-all peer-checked:after:translate-x-full peer-checked:after:bg-sparkle-primary-foreground"></div>
     </label>
   )
 }

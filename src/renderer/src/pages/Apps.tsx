@@ -660,7 +660,7 @@ function Apps() {
             </Button>
           )}
           <Button
-            className="text-sparkle-text flex gap-2"
+            className="flex gap-2"
             disabled={selectedApps.length === 0 || installingApps.length > 0}
             onClick={() => handleAppAction("install")}
           >

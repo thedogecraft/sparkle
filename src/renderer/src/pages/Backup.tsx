@@ -692,7 +692,7 @@ export default function RestorePointManager() {
             onClick={() => setActiveTab("history")}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all active:scale-95 ${
               activeTab === "history"
-                ? "bg-sparkle-primary text-white shadow"
+                ? "bg-sparkle-primary text-sparkle-primary-foreground shadow"
                 : "text-sparkle-text-secondary hover:text-sparkle-text"
             }`}
           >
@@ -705,7 +705,7 @@ export default function RestorePointManager() {
             onClick={() => setActiveTab("restore")}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all active:scale-95 ${
               activeTab === "restore"
-                ? "bg-sparkle-primary text-white shadow"
+                ? "bg-sparkle-primary text-sparkle-primary-foreground shadow"
                 : "text-sparkle-text-secondary hover:text-sparkle-text"
             }`}
           >
