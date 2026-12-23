@@ -32,11 +32,7 @@ async function getSystemInfo(): Promise<SystemInfo> {
   if (cached) return cached
 
   try {
-    const [cpuData, osInfo, memLayout] = await Promise.all([
-      si.cpu(),
-      si.osInfo(),
-      si.memLayout(),
-    ])
+    const [cpuData, osInfo, memLayout] = await Promise.all([si.cpu(), si.osInfo(), si.memLayout()])
 
     const totalMemory = os.totalmem()
     const memoryType = (memLayout as any).length > 0 ? (memLayout as any)[0].type : "Unknown"
@@ -81,9 +77,7 @@ async function getSystemInfo(): Promise<SystemInfo> {
           si.blockDevices(),
         ])
 
-        const cDrive = (fsSize as any).find((d: any) =>
-          d.mount.toUpperCase().startsWith("C:"),
-        )
+        const cDrive = (fsSize as any).find((d: any) => d.mount.toUpperCase().startsWith("C:"))
 
         let primaryDisk: any = null
         if (cDrive) {
@@ -145,17 +139,16 @@ function getUserName(): string {
 }
 
 export async function getAdminStatus(): Promise<boolean> {
-  console.log("[Sparkle]: Checking admin status...")
-  try {
-    const { execSync } = await import("child_process")
-    execSync("net session", { stdio: "pipe" })
-    console.log("[Sparkle]: Admin status: true")
-    return true
-  } catch (error) {
-    console.log("[Sparkle]: Not running as admin")
-    return false
-  }
+  const result = await executePowerShell({
+    script:
+      "([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+    name: "Get-AdminStatus",
+    output: false,
+  })
+
+  return result.success && result.output?.trim().toLowerCase() === "true"
 }
+
 function clearSparkleCache(): ClearCacheResult {
   systemInfoCache.clear()
   clearGpuCache()
