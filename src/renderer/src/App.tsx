@@ -33,6 +33,7 @@ function App() {
     localStorage.getItem("sidebarCollapsed") === "true",
   )
   const [adminStatus, setAdminStatus] = useState<boolean | null>(null)
+  const [noAdminDismissed, setNoAdminDismissed] = useState(false)
   const { setAppStatus, clearApps } = useAppInstallStore()
   const { setOnline } = useOnlineStore()
 
@@ -117,7 +118,10 @@ function App() {
           setChangelogOpen(false)
         }}
       />
-      <NoAdmin open={adminStatus === false} onClose={() => setAdminStatus(true)} />
+      <NoAdmin
+        open={adminStatus === false && !noAdminDismissed}
+        onClose={() => setNoAdminDismissed(true)}
+      />
       <TitleBar
         onToggleSidebar={toggleSidebar}
         sidebarCollapsed={sidebarCollapsed}
