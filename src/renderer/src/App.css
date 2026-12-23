@@ -149,6 +149,21 @@ layer(base);
     --color-sparkle-secondary: #b981f8;
     --color-sparkle-accent: #232324;
   }
+  .oled {
+    --color-sparkle-bg: #000000;
+    --color-sparkle-text: #ffffff;
+    --color-sparkle-text-dark: #f2f2f2;
+    --color-sparkle-text-darker: #d9d9d9;
+    --color-sparkle-text-secondary: #b3b3b3;
+    --color-sparkle-text-muted: #737373;
+    --color-sparkle-card: #0d0d0d;
+    --color-sparkle-border: #262626;
+    --color-sparkle-border-secondary: #1a1a1a;
+    --color-sparkle-primary: #ffffff;
+    --color-sparkle-primary-foreground: #000000;
+    --color-sparkle-secondary: #a6a6a6;
+    --color-sparkle-accent: #1f1f1f;
+  }
 
   .classic {
     --color-sparkle-bg: #0f172a;

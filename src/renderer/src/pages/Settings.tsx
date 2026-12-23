@@ -18,6 +18,7 @@ const themes = [
   { label: "Light", value: "light" },
   { label: "Purple", value: "purple" },
   { label: "Gray", value: "gray" },
+  { label: "OLED", value: "oled" },
   { label: "Classic", value: "classic" },
 ]
 
@@ -164,11 +165,11 @@ function Settings() {
               <SettingCard>
                 <div className="space-y-4">
                   <h3 className="text-base font-medium text-sparkle-text">Theme</h3>
-                  <div className="grid grid-cols-6 gap-3">
+                  <div className="flex flex-row gap-3 ">
                     {themes.map((t) => (
                       <label
                         key={t.value}
-                        className={`flex items-center justify-center gap-2 cursor-pointer p-3 rounded-lg border transition-all duration-200 active:scale-95 ${
+                        className={`flex items-center justify-center gap-2 cursor-pointer p-3 w-full rounded-lg border transition-all duration-200 active:scale-95 ${
                           theme === t.value ? "border-sparkle-primary" : "border-sparkle-border"
                         }`}
                       >

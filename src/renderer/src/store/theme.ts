@@ -1,10 +1,10 @@
 import { create } from "zustand"
 
-export type Theme = "system" | "dark" | "light" | "purple" | "gray" | "classic"
+export type Theme = "system" | "dark" | "light" | "purple" | "gray" | "oled" | "classic"
 
 export const THEME_STORAGE_KEY = "theme"
 
-const THEME_CLASSES = ["light", "purple", "dark", "gray", "classic"] as const
+const THEME_CLASSES = ["light", "purple", "dark", "gray", "oled", "classic"] as const
 
 const isTheme = (value: string | null): value is Theme =>
   value === "system" ||
@@ -12,6 +12,7 @@ const isTheme = (value: string | null): value is Theme =>
   value === "light" ||
   value === "purple" ||
   value === "gray" ||
+  value === "oled" ||
   value === "classic"
 
 const getStoredTheme = (): Theme => {
