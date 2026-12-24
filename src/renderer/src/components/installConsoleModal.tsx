@@ -12,15 +12,24 @@ interface InstallConsoleModalProps {
 function InstallConsoleModal({ open, onClose }: InstallConsoleModalProps) {
   const { apps, action } = useAppInstallStore()
   const scrollRef = useRef<HTMLDivElement>(null)
+  const shouldAutoScrollRef = useRef(true)
   const totalLogs = apps.reduce((sum, app) => sum + app.logs.length, 0)
 
+  const handleScroll = () => {
+    const el = scrollRef.current
+    if (!el) return
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight
+    shouldAutoScrollRef.current = distanceFromBottom < 40
+  }
+
   useEffect(() => {
+    if (!shouldAutoScrollRef.current) return
     requestAnimationFrame(() => {
       if (scrollRef.current) {
         scrollRef.current.scrollTop = scrollRef.current.scrollHeight
       }
     })
-  }, [totalLogs])
+  }, [totalLogs, apps.length])
 
   useEffect(() => {
     if (apps.length > 0 && apps.every((app) => app.status === "complete" || app.status === "error")) {
@@ -47,6 +56,7 @@ function InstallConsoleModal({ open, onClose }: InstallConsoleModalProps) {
         </div>
         <div
           ref={scrollRef}
+          onScroll={handleScroll}
           className="max-h-[50vh] overflow-y-auto custom-scrollbar space-y-4 mb-4"
         >
           {apps.map((app) => (
