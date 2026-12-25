@@ -47,7 +47,7 @@ export function Dropdown({ options, value, onChange }: DropdownProps) {
             style={{ transitionDelay: isOpen ? `${index * 30}ms` : "0ms" }}
             className={`w-full px-4 py-1.5 text-left transition-all duration-200 relative group ${
               value === option
-                ? "bg-sparkle-primary text-white font-medium"
+                ? "bg-sparkle-primary text-sparkle-primary-foreground font-medium"
                 : "text-sparkle-text hover:bg-sparkle-border"
             }`}
           >
