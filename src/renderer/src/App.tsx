@@ -34,7 +34,7 @@ function App() {
   )
   const [adminStatus, setAdminStatus] = useState<boolean | null>(null)
   const [noAdminDismissed, setNoAdminDismissed] = useState(false)
-  const { setAppStatus, clearApps } = useAppInstallStore()
+  const { setAppStatus } = useAppInstallStore()
   const { setOnline } = useOnlineStore()
 
   useEffect(() => {
@@ -43,11 +43,9 @@ function App() {
         setAppStatus(message, "installing")
       },
       "install-complete": () => {
-        clearApps()
         toast.success("Operation completed successfully!")
       },
       "install-error": () => {
-        clearApps()
         toast.error("There was an error during the operation. Please try again.")
       },
     }
@@ -61,7 +59,7 @@ function App() {
         window.electron.ipcRenderer.removeListener(channel, listeners[channel])
       })
     }
-  }, [setAppStatus, clearApps])
+  }, [setAppStatus])
 
   useEffect(() => {
     applyTheme(theme)

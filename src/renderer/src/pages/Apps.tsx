@@ -145,7 +145,17 @@ function Apps() {
     localStorage.getItem("hideAppsPageAppIcons") === "true",
   )
 
-  const { addApp, apps: installingApps, setAction, addAppLog, setAppStatus } = useAppInstallStore()
+  const {
+    addApp,
+    apps: installingApps,
+    setAction,
+    addAppLog,
+    setAppStatus,
+    clearApps,
+  } = useAppInstallStore()
+  const hasActiveInstall = installingApps.some(
+    (app) => app.status === "pending" || app.status === "installing",
+  )
 
   const router = useNavigate()
 
@@ -342,12 +352,22 @@ function Apps() {
     }
 
     const handleInstallComplete = () => {
-      setTimeout(() => {
-        useAppInstallStore.getState().clearApps()
-      }, 3000)
+      // Keep logs/status visible after completion so users can review output/errors.
+      const { apps, setAppStatus } = useAppInstallStore.getState()
+      apps.forEach((app) => {
+        if (app.status === "pending" || app.status === "installing") {
+          setAppStatus(app.id, "complete")
+        }
+      })
     }
 
     const handleInstallError = () => {
+      const { apps, setAppStatus } = useAppInstallStore.getState()
+      apps.forEach((app) => {
+        if (app.status === "pending" || app.status === "installing") {
+          setAppStatus(app.id, "error")
+        }
+      })
       toast.error("An error occurred during installation")
     }
 
@@ -384,6 +404,10 @@ function Apps() {
 
   const handleAppAction = async (type: string, appsToUse = selectedApps) => {
     if (appsToUse.length === 0) return
+    if (hasActiveInstall) return
+
+    // Start a fresh batch, but keep previous completed logs until a new action begins.
+    clearApps()
 
     const actionType = type as "install" | "uninstall"
     setAction(actionType)
@@ -661,7 +685,7 @@ function Apps() {
           )}
           <Button
             className="flex gap-2"
-            disabled={selectedApps.length === 0 || installingApps.length > 0}
+            disabled={selectedApps.length === 0 || hasActiveInstall}
             onClick={() => handleAppAction("install")}
           >
             <Download className="w-5" />
@@ -670,7 +694,7 @@ function Apps() {
           <Button
             className="flex gap-2"
             variant="danger"
-            disabled={selectedApps.length === 0 || installingApps.length > 0}
+            disabled={selectedApps.length === 0 || hasActiveInstall}
             onClick={() => handleAppAction("uninstall")}
           >
             <Trash className="w-5" />

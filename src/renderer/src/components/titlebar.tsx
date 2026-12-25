@@ -1,8 +1,7 @@
 import { useState } from "react"
-import { Loader2, Menu, Minus, Shield, ShieldOff, Square, Terminal, X } from "lucide-react"
+import { Download, Menu, Minus, Shield, ShieldOff, Square, X } from "lucide-react"
 import { close, minimize, toggleMaximize } from "../lib/electron"
 import sparkleLogo from "../../../../resources/sparklelogo.png"
-import Card from "./ui/Card"
 import useAppInstallStore from "@/store/appInstallStore"
 import InstallConsoleModal from "./installConsoleModal"
 import Tooltip from "./ui/tooltip"
@@ -22,8 +21,32 @@ function TitleBar({
   const [consoleOpen, setConsoleOpen] = useState(false)
   const actionText = action === "uninstall" ? "Uninstalling" : "Installing"
 
+  const hasApps = apps.length > 0
+  const isActive = apps.some((app) => app.status === "pending" || app.status === "installing")
+  const hasErrors = apps.some((app) => app.status === "error")
   const currentApp = apps.find((app) => app.status === "installing")
   const remainingCount = apps.filter((app) => app.status === "pending").length
+  const completedCount = apps.filter(
+    (app) => app.status === "complete" || app.status === "error",
+  ).length
+
+  let downloadsTooltip = "No active downloads"
+
+  if (hasApps) {
+    if (isActive) {
+      if (apps.length === 1) {
+        downloadsTooltip = `${actionText} ${apps[0].name}`
+      } else if (currentApp) {
+        downloadsTooltip = `${actionText} ${currentApp.name}, ${remainingCount} left`
+      } else {
+        downloadsTooltip = `${actionText} ${apps.length} apps`
+      }
+    } else if (hasErrors) {
+      downloadsTooltip = `Downloads finished with errors (${completedCount}/${apps.length})`
+    } else {
+      downloadsTooltip = `Downloads complete (${apps.length})`
+    }
+  }
 
   return (
     <>
@@ -46,26 +69,27 @@ function TitleBar({
             Beta
           </div>
         </div>
-        <div>
-          {apps.length > 0 && (
-            <Card
-              key="install-status"
-              className="p-2 text-xs flex items-center gap-2 animate-in fade-in zoom-in duration-300 fill-mode-both cursor-pointer hover:bg-sparkle-accent transition-colors"
-              onClick={() => setConsoleOpen(true)}
-              style={{ WebkitAppRegion: "no-drag" } as any}
-            >
-              <Loader2 className="animate-spin text-xs w-4 h-4" />
-              {apps.length === 1
-                ? `${actionText} ${apps[0].name}`
-                : currentApp
-                  ? `${actionText} ${currentApp.name}, ${remainingCount} Left`
-                  : `${actionText} ${apps.length} apps`}
-              <Terminal className="w-3 h-3 text-sparkle-primary" />
-            </Card>
-          )}
-        </div>
+        <div />
 
         <div className="flex" style={{ WebkitAppRegion: "no-drag" } as any}>
+          <Tooltip side="bottom" content={downloadsTooltip}>
+            <button
+              onClick={() => setConsoleOpen(true)}
+              className="h-12.5 w-12 inline-flex items-center justify-center text-sparkle-text-secondary hover:bg-sparkle-accent transition-colors relative"
+              aria-label="Downloads"
+            >
+              <Download
+                className={`w-5 h-5 ${isActive ? "text-sparkle-primary" : "text-sparkle-text-secondary"}`}
+              />
+              {hasApps && (
+                <span
+                  className={`absolute top-2 right-2 h-2 w-2 rounded-full ${
+                    isActive ? "bg-sparkle-primary" : hasErrors ? "bg-red-500" : "bg-green-500"
+                  }`}
+                />
+              )}
+            </button>
+          </Tooltip>
           <Tooltip
             side="left"
             content={adminStatus ? "Running as Administrator" : "Not running as Administrator"}
