@@ -26,6 +26,7 @@ layer(base);
   --color-sparkle-accent: var(--color-accent);
   --color-sparkle-border-secondary: var(--color-border-secondary);
   --color-sparkle-primary-foreground: var(--color-primary-foreground);
+  --color-sparkle-secondary-foreground: var(--color-secondary-foreground);
   --color-sparkle-old-secondary: #005fff;
   --animate-border-spin: border-spin 3s linear infinite;
 
@@ -98,7 +99,8 @@ layer(base);
     --color-sparkle-border-secondary: #cbd5e1;
     --color-sparkle-primary: #3b82f6;
     --color-sparkle-primary-foreground: #ffffff;
-    --color-sparkle-secondary: #2dac7d;
+    --color-sparkle-secondary: #2d5aac;
+    --color-sparkle-secondary-foreground: #ffffff;
     --color-sparkle-accent: #f1f5f9;
   }
 
@@ -114,7 +116,8 @@ layer(base);
     --color-sparkle-border-secondary: #212f44;
     --color-sparkle-primary: #4f90e6;
     --color-sparkle-primary-foreground: #ffffff;
-    --color-sparkle-secondary: #3db58a;
+    --color-sparkle-secondary: #003b57;
+    --color-sparkle-secondary-foreground: #ffffff;
     --color-sparkle-accent: #243144;
   }
 
@@ -130,7 +133,8 @@ layer(base);
     --color-sparkle-border-secondary: #3a2178;
     --color-sparkle-primary: #8e44ff;
     --color-sparkle-primary-foreground: #ffffff;
-    --color-sparkle-secondary: #3463ff;
+    --color-sparkle-secondary: #51126e;
+    --color-sparkle-secondary-foreground: #ffffff;
     --color-sparkle-accent: #3b1673;
   }
 
@@ -146,7 +150,8 @@ layer(base);
     --color-sparkle-border-secondary: #232426;
     --color-sparkle-primary: #6366f1;
     --color-sparkle-primary-foreground: #ffffff;
-    --color-sparkle-secondary: #b981f8;
+    --color-sparkle-secondary: #4a3d58;
+    --color-sparkle-secondary-foreground: #ffffff;
     --color-sparkle-accent: #232324;
   }
   .oled {
@@ -161,7 +166,8 @@ layer(base);
     --color-sparkle-border-secondary: #1a1a1a;
     --color-sparkle-primary: #ffffff;
     --color-sparkle-primary-foreground: #000000;
-    --color-sparkle-secondary: #a6a6a6;
+    --color-sparkle-secondary: #4e4e4e;
+    --color-sparkle-secondary-foreground: #ffffff;
     --color-sparkle-accent: #1f1f1f;
   }
 
@@ -178,6 +184,7 @@ layer(base);
     --color-sparkle-primary: #3b82f6;
     --color-sparkle-primary-foreground: #ffffff;
     --color-sparkle-secondary: #2dac7d;
+    --color-sparkle-secondary-foreground: #ffffff;
     --color-sparkle-accent: #2e394b;
   }
   .Toastify__toast {
