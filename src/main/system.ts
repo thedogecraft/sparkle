@@ -352,7 +352,7 @@ function Show-InstallerGUI {
                         $tempFile = Join-Path $env:TEMP "Microsoft.DesktopAppInstaller.msixbundle"
                         
                         $result.Messages += "Downloading from GitHub..."
-                        Start-BitsTransfer -Source $downloadUrl -Destination $tempFile -TimeoutSec 120
+                        Invoke-WebRequest -Uri $downloadUrl -OutFile $tempFile -TimeoutSec 120 -UseBasicParsing
                         
                         $result.Messages += "Installing package (this may take a minute)..."
                         
@@ -417,9 +417,9 @@ function Show-InstallerGUI {
             $timer.Stop()
             
             try {
-                $result = $powershell.EndInvoke($handle)
+                $script:result = $powershell.EndInvoke($handle)
                 
-                foreach ($message in $result.Messages) {
+                foreach ($message in $script:result.Messages) {
                     Append-Output $message
                 }
                 
@@ -449,6 +449,16 @@ function Show-InstallerGUI {
     })
 
     [void]$form.ShowDialog()
+
+    # Propagate install failures so the host (executePowerShell) exits non-zero
+    # and ensureWinget() accurately reports failure to the UI.
+    if ($script:result -and -not $script:result.Success) {
+        foreach ($message in $script:result.Messages) {
+            Write-Output $message
+        }
+        Write-Error "Winget installation failed."
+        exit 1
+    }
 }
 
 # --- Main Execution ---

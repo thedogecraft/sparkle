@@ -17,10 +17,52 @@ vi.mock("child_process", () => ({
   exec: vi.fn(),
 }))
 
-const { checkWinget } = await import("@main/system")
+const mockExecutePowerShell = vi.fn()
+vi.mock("@main/powershell", () => ({
+  executePowerShell: mockExecutePowerShell,
+}))
+
+const { ensureWingetScript, ensureWinget, checkWinget } = await import("@main/system")
 
 beforeEach(() => {
   vi.clearAllMocks()
+})
+
+describe("ensureWingetScript", () => {
+  it("does not pass -TimeoutSec to Start-BitsTransfer", () => {
+    expect(ensureWingetScript).not.toContain(
+      "Start-BitsTransfer -Source $downloadUrl -Destination $tempFile -TimeoutSec 120",
+    )
+    expect(ensureWingetScript).not.toMatch(/Start-BitsTransfer[\s\S]*?-TimeoutSec/)
+    expect(ensureWingetScript).toContain(
+      "Invoke-WebRequest -Uri $downloadUrl -OutFile $tempFile -TimeoutSec 120 -UseBasicParsing",
+    )
+  })
+})
+
+describe("ensureWinget", () => {
+  it("propagates failure when PowerShell exits non-zero", async () => {
+    mockExecutePowerShell.mockResolvedValue({
+      success: false,
+      error: "Process exited with code 1",
+    })
+
+    const result = await ensureWinget()
+
+    expect(result).toEqual({ success: false, error: "Process exited with code 1" })
+    expect(mockExecutePowerShell).toHaveBeenCalledWith({
+      script: ensureWingetScript,
+      name: "Ensure-Winget",
+    })
+  })
+
+  it("propagates success when PowerShell exits zero", async () => {
+    mockExecutePowerShell.mockResolvedValue({ success: true, output: "Winget is already installed." })
+
+    const result = await ensureWinget()
+
+    expect(result).toEqual({ success: true, output: "Winget is already installed." })
+  })
 })
 
 describe("checkWinget", () => {
