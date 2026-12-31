@@ -37,7 +37,7 @@
       "icon": "https://assets.getsparkle.net/apps/Discord.png"
     },
     {
-      "name": "Spotify (may not work)",
+      "name": "Spotify",
       "id": "Spotify.Spotify",
       "chocolatey": "spotify",
       "warning": "This app may install properly as sparkle runs as admin. However Uninstalling will continue to work as normal.",
