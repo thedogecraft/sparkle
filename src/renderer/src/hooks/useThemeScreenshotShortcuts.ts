@@ -8,7 +8,7 @@ interface CaptureResult {
   directory: string
 }
 
-const CAPTURE_THEMES: Theme[] = ["light", "dark"]
+const CAPTURE_THEMES: Theme[] = ["light", "dark", "oled"]
 
 const waitForPaint = () =>
   new Promise<void>((resolve) => {
