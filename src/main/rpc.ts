@@ -2,9 +2,7 @@ import { ipcMain } from "electron"
 import { Client, PresenceBuilder, ActivityType } from "discord-rpc-new"
 import jsonData from "../../package.json"
 import log from "electron-log"
-import Store from "electron-store"
-
-const store = new Store()
+import { getSetting, setSetting } from "@main/settings"
 
 const CLIENT_ID = "1188686354490609754"
 
@@ -78,10 +76,10 @@ async function stopDiscordRPC(): Promise<boolean> {
 ipcMain.handle("start-discord-rpc", () => startDiscordRPC())
 ipcMain.handle("stop-discord-rpc", () => stopDiscordRPC())
 
-ipcMain.handle("rpc-enabled:get", () => store.get("rpcEnabled") !== false)
+ipcMain.handle("rpc-enabled:get", () => getSetting("rpcEnabled") !== "false")
 
 ipcMain.handle("rpc-enabled:set", (_event, value: boolean) => {
-  store.set("rpcEnabled", value)
+  setSetting("rpcEnabled", value.toString())
   if (value) {
     startDiscordRPC()
   } else {

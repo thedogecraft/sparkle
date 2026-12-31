@@ -5,6 +5,7 @@ import Checkbox from "@/components/ui/Checkbox"
 import Button from "@/components/ui/button"
 import Modal from "@/components/ui/modal"
 import { invoke } from "@/lib/electron"
+import settings from "@/lib/settings"
 import { RotateCw, Search, ShieldAlert, Star, Trash2, TriangleAlert } from "lucide-react"
 import { toast } from "react-toastify"
 import { LargeInput } from "@/components/ui/input"
@@ -70,7 +71,7 @@ function Debloat() {
   }, [loadApps])
 
   useEffect(() => {
-    const welcomeShown = localStorage.getItem("debloatWelcomeShown")
+    const welcomeShown = settings.getItem("debloatWelcomeShown")
     if (!welcomeShown) {
       setShowWelcome(true)
     }
@@ -156,7 +157,7 @@ function Debloat() {
             <Button
               onClick={() => {
                 setShowWelcome(false)
-                localStorage.setItem("debloatWelcomeShown", "true")
+                settings.setItem("debloatWelcomeShown", "true")
               }}
             >
               Got it!

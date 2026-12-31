@@ -19,6 +19,7 @@ import {
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { invoke } from "@/lib/electron"
+import settings from "@/lib/settings"
 import { applyUltimatePerformanceScript, powerPlanCheckScript } from "@/lib/powerPlanScripts"
 import { toast } from "react-toastify"
 import log from "electron-log/renderer"
@@ -308,7 +309,7 @@ function Utilities() {
   )
 
   useEffect(() => {
-    if (localStorage.getItem("utilitiesModalShown") !== "true") {
+    if (settings.getItem("utilitiesModalShown") !== "true") {
       setModalOpen(true)
     }
   }, [])
@@ -517,7 +518,7 @@ function Utilities() {
             <Button
               onClick={() => {
                 setModalOpen(false)
-                localStorage.setItem("utilitiesModalShown", "true")
+                settings.setItem("utilitiesModalShown", "true")
               }}
             >
               Got it

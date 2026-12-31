@@ -8,5 +8,10 @@ interface Window {
     invoke: (channel: string, data?: any) => Promise<any>
     ipcRenderer: import("electron").IpcRenderer
   }
-  api: any
+  api: {
+    initialSettings: Record<string, string>
+    setSetting: (key: string, value: string) => Promise<boolean>
+    removeSetting: (key: string) => Promise<boolean>
+    clearSettings: () => Promise<boolean>
+  }
 }

@@ -2,6 +2,7 @@ import RootDiv from "@/components/rootdiv"
 import { useEffect, useState } from "react"
 import jsonData from "../../../../package.json"
 import { invoke } from "@/lib/electron"
+import settings from "@/lib/settings"
 import Button from "@/components/ui/button"
 import Modal from "@/components/ui/modal"
 import ChangelogModal from "@/components/changelogModal"
@@ -26,24 +27,24 @@ function Settings() {
   const theme = useThemeStore((state) => state.theme)
   const setTheme = useThemeStore((state) => state.setTheme)
   const [animationDirection, setAnimationDirection] = useState<"up" | "left" | "off">(
-    (localStorage.getItem("pageAnimation") as "up" | "left" | "off") || "up",
+    (settings.getItem("pageAnimation") as "up" | "left" | "off") || "up",
   )
   const [checking, setChecking] = useState(false)
   const [trayEnabled, setTrayEnabled] = useState(true)
   const [trayLoading, setTrayLoading] = useState(false)
   const [posthogDisabled, setPosthogDisabled] = useState(() => {
-    return localStorage.getItem("posthogDisabled") === "true"
+    return settings.getItem("posthogDisabled") === "true"
   })
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [changelogOpen, setChangelogOpen] = useState(false)
   const [forceLocalApps, setForceLocalApps] = useState(() => {
-    return localStorage.getItem("forceLocalApps") === "true"
+    return settings.getItem("forceLocalApps") === "true"
   })
   const [defaultPackageManager, setDefaultPackageManager] = useState<"Chocolatey" | "Winget">(
-    (localStorage.getItem("defaultPackageManager") as "Chocolatey" | "Winget") || "Winget",
+    (settings.getItem("defaultPackageManager") as "Chocolatey" | "Winget") || "Winget",
   )
   const [hideAppIcons, setHideAppIcons] = useState<boolean>(
-    localStorage.getItem("hideAppsPageAppIcons") === "true",
+    settings.getItem("hideAppsPageAppIcons") === "true",
   )
   const [rpcEnabled, setRpcEnabled] = useState(true)
   const [rpcLoading, setRpcLoading] = useState(false)
@@ -77,13 +78,13 @@ function Settings() {
     } else {
       document.body.classList.remove("ph-no-capture")
     }
-    localStorage.setItem("posthogDisabled", posthogDisabled.toString())
+    settings.setItem("posthogDisabled", posthogDisabled.toString())
   }, [posthogDisabled])
 
   const clearCache = async () => {
     await invoke({ channel: "clear-sparkle-cache" })
-    localStorage.removeItem("sparkle:systemInfo")
-    localStorage.removeItem("sparkle:tweakInfo")
+    settings.removeItem("sparkle:systemInfo")
+    settings.removeItem("sparkle:tweakInfo")
     toast.success("Sparkle cache cleared successfully!")
   }
 
@@ -214,7 +215,7 @@ function Settings() {
                     options={["up", "left", "off"]}
                     onChange={(value) => {
                       setAnimationDirection(value as "up" | "left" | "off")
-                      localStorage.setItem("pageAnimation", value)
+                      settings.setItem("pageAnimation", value)
                     }}
                   />
                 </div>
@@ -252,7 +253,7 @@ function Settings() {
                     options={["Winget", "Chocolatey"]}
                     onChange={(value) => {
                       setDefaultPackageManager(value as "Chocolatey" | "Winget")
-                      localStorage.setItem("defaultPackageManager", value)
+                      settings.setItem("defaultPackageManager", value)
                     }}
                   />
                 </div>
@@ -271,7 +272,7 @@ function Settings() {
                     onChange={() => {
                       setHideAppIcons((v) => {
                         const next = !v
-                        localStorage.setItem("hideAppsPageAppIcons", next.toString())
+                        settings.setItem("hideAppsPageAppIcons", next.toString())
                         toast.success("Hide app icons " + (next ? "Enabled" : "Disabled"))
                         return next
                       })
@@ -295,7 +296,7 @@ function Settings() {
                     onChange={() => {
                       setForceLocalApps((v) => {
                         const next = !v
-                        localStorage.setItem("forceLocalApps", next.toString())
+                        settings.setItem("forceLocalApps", next.toString())
                         toast.success("Force local apps.json " + (next ? "Enabled" : "Disabled"))
                         return next
                       })
@@ -310,8 +311,8 @@ function Settings() {
                   <h3 className="text-base font-medium text-sparkle-text">User Name</h3>
                   <input
                     type="text"
-                    defaultValue={localStorage.getItem("sparkle:user") || ""}
-                    onChange={(e) => localStorage.setItem("sparkle:user", e.target.value)}
+                    defaultValue={settings.getItem("sparkle:user") || ""}
+                    onChange={(e) => settings.setItem("sparkle:user", e.target.value)}
                     className="w-full bg-sparkle-card border border-sparkle-border rounded-lg px-3 py-2 text-sparkle-text focus:ring-0 focus:outline-hidden"
                     placeholder="Enter your name"
                   />
@@ -320,7 +321,7 @@ function Settings() {
                       variant="secondary"
                       onClick={async () => {
                         const username = await invoke({ channel: "get-user-name" })
-                        localStorage.setItem("sparkle:user", username)
+                        settings.setItem("sparkle:user", username)
                         toast.success("Name reset to system user")
                       }}
                     >
@@ -520,7 +521,7 @@ function Settings() {
                   <Button
                     variant="secondary"
                     onClick={() => {
-                      localStorage.removeItem("hasSeenAppsWelcomeModal")
+                      settings.removeItem("hasSeenAppsWelcomeModal")
                       toast.success("Package manager modal will be shown on next visit")
                     }}
                   >
@@ -539,7 +540,7 @@ function Settings() {
                   <Button
                     variant="secondary"
                     onClick={() => {
-                      localStorage.removeItem("sparkle:systemInfo")
+                      settings.removeItem("sparkle:systemInfo")
                       toast.success("System info cache cleared")
                     }}
                   >

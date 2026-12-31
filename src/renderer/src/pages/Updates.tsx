@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { invoke } from "@/lib/electron"
+import settings from "@/lib/settings"
 import RootDiv from "@/components/rootdiv"
 import Button from "@/components/ui/button"
 import Card from "@/components/ui/Card"
@@ -478,14 +479,14 @@ function Updates() {
 export function UpdatesModal() {
   const [isOpen, setIsOpen] = useState(false)
   useEffect(() => {
-    if (localStorage.getItem("updatesPageModalShown") !== "true") {
+    if (settings.getItem("updatesPageModalShown") !== "true") {
       setIsOpen(true)
     }
   }, [])
 
   const handleClose = () => {
     setIsOpen(false)
-    localStorage.setItem("updatesPageModalShown", "true")
+    settings.setItem("updatesPageModalShown", "true")
   }
 
   return (

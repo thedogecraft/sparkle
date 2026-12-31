@@ -6,6 +6,7 @@ import Button from "@/components/ui/button"
 import Checkbox from "@/components/ui/Checkbox"
 import Modal from "@/components/ui/modal"
 import { invoke } from "@/lib/electron"
+import settings from "@/lib/settings"
 import { Download } from "lucide-react"
 import { Trash } from "lucide-react"
 import { ExternalLink } from "lucide-react"
@@ -60,20 +61,20 @@ async function fetchRemoteApps(): Promise<AppData[]> {
 
 function loadCachedApps(): CachedApps | null {
   try {
-    const raw = localStorage.getItem(APPS_CACHE_KEY)
+    const raw = settings.getItem(APPS_CACHE_KEY)
     if (!raw) return null
     const cached = JSON.parse(raw) as CachedApps
     if (!Array.isArray(cached.apps)) return null
     return cached
   } catch {
-    localStorage.removeItem(APPS_CACHE_KEY)
+    settings.removeItem(APPS_CACHE_KEY)
     return null
   }
 }
 
 function saveAppsCache(apps: AppData[]): void {
   const cached: CachedApps = { timestamp: Date.now(), apps }
-  localStorage.setItem(APPS_CACHE_KEY, JSON.stringify(cached))
+  settings.setItem(APPS_CACHE_KEY, JSON.stringify(cached))
 }
 
 const isCacheFresh = (cached: CachedApps): boolean =>
@@ -133,7 +134,7 @@ function Apps() {
   const [wingetChecking, setWingetChecking] = useState<boolean>(false)
   const [wingetInstalling, setWingetInstalling] = useState<boolean>(false)
   const [source, setSource] = useState<"Chocolatey" | "Winget">(
-    (localStorage.getItem("defaultPackageManager") as "Chocolatey" | "Winget") || "Winget",
+    (settings.getItem("defaultPackageManager") as "Chocolatey" | "Winget") || "Winget",
   )
   const [showSelectedAppsModal, setShowSelectedAppsModal] = useState(false)
   const [showWelcomeModal, setShowWelcomeModal] = useState<boolean>(false)
@@ -142,7 +143,7 @@ function Apps() {
   const [chocolateyChecking, setChocolateyChecking] = useState<boolean>(false)
   const [chocolateyInstalling, setChocolateyInstalling] = useState<boolean>(false)
   const [hideAppIcons, _setHideAppIcons] = useState<boolean>(
-    localStorage.getItem("hideAppsPageAppIcons") === "true",
+    settings.getItem("hideAppsPageAppIcons") === "true",
   )
 
   const {
@@ -241,8 +242,8 @@ function Apps() {
 
   const handleSourceSelect = (selectedSource: "Chocolatey" | "Winget") => {
     setSource(selectedSource)
-    localStorage.setItem("defaultPackageManager", selectedSource)
-    localStorage.setItem("hasSeenAppsWelcomeModal", "true")
+    settings.setItem("defaultPackageManager", selectedSource)
+    settings.setItem("hasSeenAppsWelcomeModal", "true")
     setShowWelcomeModal(false)
   }
 
@@ -302,7 +303,7 @@ function Apps() {
 
   useEffect(() => {
     const loadApps = async () => {
-      if (import.meta.env.DEV || localStorage.getItem("forceLocalApps") === "true") {
+      if (import.meta.env.DEV || settings.getItem("forceLocalApps") === "true") {
         setAppsList((data as { apps: AppData[] }).apps || [])
         return
       }
@@ -396,7 +397,7 @@ function Apps() {
   }, [source])
 
   useEffect(() => {
-    const hasSeenWelcomeModal = localStorage.getItem("hasSeenAppsWelcomeModal") === "true"
+    const hasSeenWelcomeModal = settings.getItem("hasSeenAppsWelcomeModal") === "true"
     if (!hasSeenWelcomeModal) {
       setShowWelcomeModal(true)
     }

@@ -21,6 +21,7 @@ import useOnlineStore from "./store/online"
 import useThemeStore, { applyTheme } from "./store/theme"
 import { useThemeScreenshotShortcuts } from "./hooks/useThemeScreenshotShortcuts"
 import { CURRENT_VERSION } from "./lib/version"
+import settings from "./lib/settings"
 
 import { toast } from "react-toastify"
 import Debloat from "./pages/Debloat"
@@ -30,7 +31,7 @@ function App() {
   const theme = useThemeStore((state) => state.theme)
   useThemeScreenshotShortcuts()
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
-    localStorage.getItem("sidebarCollapsed") === "true",
+    settings.getItem("sidebarCollapsed") === "true",
   )
   const [adminStatus, setAdminStatus] = useState<boolean | null>(null)
   const [noAdminDismissed, setNoAdminDismissed] = useState(false)
@@ -66,7 +67,7 @@ function App() {
   }, [theme])
 
   useEffect(() => {
-    if (localStorage.getItem("posthogDisabled") === "true") {
+    if (settings.getItem("posthogDisabled") === "true") {
       document.body.classList.add("ph-no-capture")
     } else {
       document.body.classList.remove("ph-no-capture")
@@ -76,7 +77,7 @@ function App() {
   const toggleSidebar = () => {
     const newCollapsed = !sidebarCollapsed
     setSidebarCollapsed(newCollapsed)
-    localStorage.setItem("sidebarCollapsed", newCollapsed.toString())
+    settings.setItem("sidebarCollapsed", newCollapsed.toString())
   }
   useEffect(() => {
     const handleOnline = () => setOnline(true)
@@ -92,7 +93,7 @@ function App() {
   const [changelogOpen, setChangelogOpen] = useState(false)
 
   useEffect(() => {
-    const lastSeen = localStorage.getItem("sparkle:changelogSeenVersion")
+    const lastSeen = settings.getItem("sparkle:changelogSeenVersion")
     if (lastSeen !== CURRENT_VERSION) {
       const timer = setTimeout(() => setChangelogOpen(true), 500)
       return () => clearTimeout(timer)
@@ -112,7 +113,7 @@ function App() {
       <ChangelogModal
         open={changelogOpen}
         onClose={() => {
-          localStorage.setItem("sparkle:changelogSeenVersion", CURRENT_VERSION)
+          settings.setItem("sparkle:changelogSeenVersion", CURRENT_VERSION)
           setChangelogOpen(false)
         }}
       />

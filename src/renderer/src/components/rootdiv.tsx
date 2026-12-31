@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import settings from "@/lib/settings"
 
 interface RootDivProps {
   children: React.ReactNode
@@ -12,7 +13,7 @@ const getStoredAnimation = (): AnimationMode => {
     return "up"
   }
 
-  const stored = window.localStorage.getItem("pageAnimation")
+  const stored = settings.getItem("pageAnimation")
   return stored === "left" || stored === "off" ? stored : "up"
 }
 

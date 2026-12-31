@@ -1,11 +1,12 @@
 import { useMemo, useState, useEffect } from "react"
 import { invoke } from "@/lib/electron"
+import settings from "@/lib/settings"
 
 function Greeting() {
   const [name, setName] = useState("")
 
   useEffect(() => {
-    const cached = localStorage.getItem("sparkle:user")
+    const cached = settings.getItem("sparkle:user")
     if (cached) {
       setName(cached)
     } else {
@@ -13,7 +14,7 @@ function Greeting() {
         .then((username) => {
           if (username) {
             setName(username)
-            localStorage.setItem("sparkle:user", username)
+            settings.setItem("sparkle:user", username)
           }
         })
         .catch((err) => {

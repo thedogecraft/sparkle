@@ -2,6 +2,7 @@ import Button from "@/components/ui/button"
 import Toggle from "@/components/ui/Toggle"
 import { useState, useEffect } from "react"
 import { invoke } from "@/lib/electron"
+import settings from "@/lib/settings"
 import RootDiv from "@/components/rootdiv"
 import {
   Icon,
@@ -67,7 +68,7 @@ function Clean() {
   const [selected, setSelected] = useState<string[]>([])
   const [loadingQueue, setLoadingQueue] = useState<string[]>([])
   const [lastClean, setLastClean] = useState(
-    localStorage.getItem("last-clean") || "Not cleaned yet.",
+    settings.getItem("last-clean") || "Not cleaned yet.",
   )
   const [isCleaning, setIsCleaning] = useState(false)
   const [cleanupResults, setCleanupResults] = useState({})
@@ -147,7 +148,7 @@ function Clean() {
     if (anySuccess) {
       const now = new Date().toLocaleString()
       setLastClean(now)
-      localStorage.setItem("last-clean", now)
+      settings.setItem("last-clean", now)
       setCleanupResults(newResults)
       fetchSizes(true)
     }

@@ -4,12 +4,13 @@ import Button from "./ui/button"
 import { toast } from "react-toastify"
 import { invoke } from "@/lib/electron"
 import data from "../../../../package.json"
+import settings from "@/lib/settings"
 
 export default function FirstTime(): React.ReactElement {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const firstTime = localStorage.getItem("firstTime")
+    const firstTime = settings.getItem("firstTime")
     if (!firstTime || firstTime === "true") {
       const timer = setTimeout(() => setOpen(true), 20)
       return () => clearTimeout(timer)
@@ -18,7 +19,7 @@ export default function FirstTime(): React.ReactElement {
   }, [])
 
   const handleGetStarted = async () => {
-    localStorage.setItem("firstTime", "false")
+    settings.setItem("firstTime", "false")
     setOpen(false)
 
     const toastId = toast.info("Creating restore point... Please wait before applying tweaks.", {
@@ -49,7 +50,7 @@ export default function FirstTime(): React.ReactElement {
   }
 
   const handleSkipRestorePoint = () => {
-    localStorage.setItem("firstTime", "false")
+    settings.setItem("firstTime", "false")
     setOpen(false)
   }
 

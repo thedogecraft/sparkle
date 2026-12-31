@@ -3,6 +3,7 @@ import RootDiv from "@/components/rootdiv"
 import { Cpu, HardDrive, Zap, MemoryStick, Gpu } from "lucide-react"
 import InfoCard from "@/components/infocard"
 import { invoke } from "@/lib/electron"
+import settings from "@/lib/settings"
 import Button from "@/components/ui/button"
 import { useNavigate } from "react-router-dom"
 import useSystemStore from "@/store/systemInfo"
@@ -16,7 +17,7 @@ function Home() {
   const setSystemInfo = useSystemStore((state) => state.setSystemInfo)
   const [tweakInfo, setTweakInfo] = useState(() => {
     try {
-      const cached = localStorage.getItem("sparkle:tweakInfo")
+      const cached = settings.getItem("sparkle:tweakInfo")
       return cached ? JSON.parse(cached) : null
     } catch (err) {
       console.error("Failed to parse tweakInfo cache", err)
@@ -28,7 +29,7 @@ function Home() {
   const [usingCache, setUsingCache] = useState(false)
   const [activeTweaks, setActiveTweaks] = useState(() => {
     try {
-      const cached = localStorage.getItem("sparkle:activeTweaks")
+      const cached = settings.getItem("sparkle:activeTweaks")
       return cached ? JSON.parse(cached) : []
     } catch {
       return []
@@ -43,7 +44,7 @@ function Home() {
     try {
       const active = await invoke({ channel: "tweak:active" })
       setActiveTweaks(active)
-      localStorage.setItem("sparkle:activeTweaks", JSON.stringify(active))
+      settings.setItem("sparkle:activeTweaks", JSON.stringify(active))
     } catch (err) {
       console.error("Failed to fetch active tweaks:", err)
     }
@@ -51,7 +52,7 @@ function Home() {
 
   useEffect(() => {
     const idleHandle = requestIdleCallback(() => {
-      const cached = localStorage.getItem("sparkle:systemInfo")
+      const cached = settings.getItem("sparkle:systemInfo")
       if (cached) {
         try {
           const parsed = JSON.parse(cached)
@@ -67,7 +68,7 @@ function Home() {
         .then((info) => {
           useSystemStore.setState((state) => {
             const merged = { ...state.systemInfo, ...info }
-            localStorage.setItem("sparkle:systemInfo", JSON.stringify(merged))
+            settings.setItem("sparkle:systemInfo", JSON.stringify(merged))
             return { systemInfo: merged }
           })
           setUsingCache(false)
@@ -85,7 +86,7 @@ function Home() {
 
   useEffect(() => {
     const idleHandle = requestIdleCallback(() => {
-      const cached = localStorage.getItem("sparkle:tweakInfo")
+      const cached = settings.getItem("sparkle:tweakInfo")
       if (cached) {
         try {
           setTweakInfo(JSON.parse(cached))
@@ -97,7 +98,7 @@ function Home() {
       invoke({ channel: "tweaks:fetch" })
         .then((tweaks) => {
           setTweakInfo(tweaks)
-          localStorage.setItem("sparkle:tweakInfo", JSON.stringify(tweaks))
+          settings.setItem("sparkle:tweakInfo", JSON.stringify(tweaks))
         })
         .catch((err) => {
           console.error("Error fetching tweak info:", err)
@@ -119,7 +120,7 @@ function Home() {
     const handleExtraInfo = (_event: any, extra: Record<string, any>) => {
       useSystemStore.setState((state) => {
         const merged = { ...state.systemInfo, ...extra }
-        localStorage.setItem("sparkle:systemInfo", JSON.stringify(merged))
+        settings.setItem("sparkle:systemInfo", JSON.stringify(merged))
         return { systemInfo: merged }
       })
     }

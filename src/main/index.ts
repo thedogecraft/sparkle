@@ -17,6 +17,7 @@ import { setMainWindow } from "@main/windowState"
 import Store from "electron-store"
 import { is, getResourcePath } from "@main/utils"
 import { startDiscordRPC } from "@main/rpc"
+import { getSetting, setSetting } from "@main/settings"
 
 console.log = log.log
 console.error = log.error
@@ -24,18 +25,24 @@ console.warn = log.warn
 
 log.initialize()
 
-const store = new Store()
+const legacyStore = new Store()
+for (const key of ["showTray", "rpcEnabled"] as const) {
+  if (getSetting(key) === undefined) {
+    const legacyValue = legacyStore.get(key)
+    if (legacyValue !== undefined) setSetting(key, String(legacyValue))
+  }
+}
 
 let trayInstance: Tray | null = null
-if (store.get("showTray") === undefined) {
-  store.set("showTray", false)
+if (getSetting("showTray") === undefined) {
+  setSetting("showTray", "false")
 }
 
 ipcMain.handle("tray:get", () => {
-  return store.get("showTray")
+  return getSetting("showTray") === "true"
 })
 ipcMain.handle("tray:set", (_event: Electron.IpcMainInvokeEvent, value: boolean) => {
-  store.set("showTray", value)
+  setSetting("showTray", value.toString())
   if (mainWindow) {
     if (value) {
       if (!trayInstance) {
@@ -48,7 +55,7 @@ ipcMain.handle("tray:set", (_event: Electron.IpcMainInvokeEvent, value: boolean)
       }
     }
   }
-  return store.get("showTray")
+  return getSetting("showTray") === "true"
 })
 
 const gotTheLock = app.requestSingleInstanceLock()
@@ -138,7 +145,7 @@ app
     }
     initAutoUpdater(() => mainWindow)
     console.log("[Sparkle]: Auto updater initialized")
-    if (store.get("showTray")) {
+    if (getSetting("showTray") === "true") {
       console.log("[Sparkle]: Creating tray...")
       try {
         trayInstance = createTray(mainWindow!)
@@ -154,7 +161,7 @@ app
     setupBackupHandlers()
     setupDebloatHandlers()
     setupCleanerHandlers()
-    if (store.get("rpcEnabled") !== false) {
+    if (getSetting("rpcEnabled") !== "false") {
       startDiscordRPC()
     }
     console.log("[Sparkle]: Handlers setup complete")
@@ -175,7 +182,7 @@ app
 
     ipcMain.on("window-close", () => {
       if (mainWindow) {
-        if (store.get("showTray")) {
+        if (getSetting("showTray") === "true") {
           mainWindow.hide()
         } else {
           app.quit()

@@ -1,4 +1,5 @@
 import { create } from "zustand"
+import settings from "@/lib/settings"
 
 export type Theme = "system" | "dark" | "light" | "purple" | "gray" | "oled" | "classic"
 
@@ -16,7 +17,7 @@ const isTheme = (value: string | null): value is Theme =>
   value === "classic"
 
 const getStoredTheme = (): Theme => {
-  const stored = localStorage.getItem(THEME_STORAGE_KEY)
+  const stored = settings.getItem(THEME_STORAGE_KEY)
   return isTheme(stored) ? stored : "system"
 }
 
@@ -43,7 +44,7 @@ interface ThemeState {
 const useThemeStore = create<ThemeState>((set, get) => ({
   theme: getStoredTheme(),
   setTheme: (theme) => {
-    localStorage.setItem(THEME_STORAGE_KEY, theme)
+    settings.setItem(THEME_STORAGE_KEY, theme)
     applyTheme(theme)
     set({ theme })
   },
@@ -60,9 +61,11 @@ if (typeof window !== "undefined") {
     if (useThemeStore.getState().theme === "system") applyTheme("system")
   })
 
-  window.addEventListener("storage", (event) => {
-    if (event.key !== THEME_STORAGE_KEY) return
-    const theme = getStoredTheme()
+  settings.subscribe((next) => {
+    const theme = isTheme(next[THEME_STORAGE_KEY] ?? null)
+      ? (next[THEME_STORAGE_KEY] as Theme)
+      : "system"
+    if (useThemeStore.getState().theme === theme) return
     useThemeStore.setState({ theme })
     applyTheme(theme)
   })
