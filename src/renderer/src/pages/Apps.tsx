@@ -250,9 +250,13 @@ function Apps() {
   const installWinget = async (): Promise<void> => {
     setWingetInstalling(true)
     try {
-      await invoke({ channel: "install-winget" })
-      toast.success("Winget installation completed!")
-      await checkWinget()
+      const result = (await invoke({ channel: "install-winget" })) as InvokeResult
+      if (result.success) {
+        toast.success("Winget installation completed!")
+        await checkWinget()
+      } else {
+        toast.error(result.error ?? "Failed to install Winget. Please try again.")
+      }
     } catch (error) {
       console.error("Error installing Winget:", error)
       toast.error("Failed to install Winget. Please try again.")
